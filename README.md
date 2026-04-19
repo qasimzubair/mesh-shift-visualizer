@@ -1,70 +1,189 @@
-# Getting Started with Create React App
+# 
+An interactive web application that simulates and visualizes circular q-shift operations on a 2D mesh topology. Perfect for understanding parallel computing permutation algorithms.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 
+**[Live Application](https://mesh-shift-visualizer.vercel.app)** - Click to view the interactive visualizer
 
-## Available Scripts
+## 
+In parallel computing, a circular q-shift is a fundamental permutation operation where node i transfers its data to node (i + q) mod p. On a 2D mesh topology, this operation is implemented efficiently in two stages:
 
-In the project directory, you can run:
+- **Stage 1 - Row Shift**: Each node shifts within its row by `(p)` positionsmod 
+- **Stage 2 - Column Shift**: Each node shifts within its ` positionspq / by `
 
-### `npm start`
+This visualizer demonstrates why this 2-stage approach is significantly more efficient than a naive ring-based circular shift.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+ Features## 
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Interactive Controls
+- Select mesh size p (4, 9, 16, 25, 36, 49, 64 - must be perfect squares)
+- Enter shift amount q (1 to p-1)
+- Input validation with helpful error messages
+- Run and reset animations
 
-### `npm test`
+### Visual Mesh Grid
+p grid renderingp -  
+- Each node displays its index (N0, N1, etc.) and current data value
+- Color-coded animations highlighting active nodes during shifts
+- Smooth transitions and responsive design
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Step-by-Step Animation
+- **Stage 1 Visualization**: Watch each row shift progressively
+- **Stage 2 Visualization**: Watch each column shift progressively
+- Intermediate state display between stages
+- Before/After state comparison
 
-### `npm run build`
+### Complexity Analysis Panel
+Real-time metrics showing:
+- Row shift amount: `(p)`mod 
+- Column `pq / amount: `
+- Total mesh steps
+- Ring-based algorithm steps (naive approach)
+- Efficiency comparison with bar charts
+- Mathematical formulas displayed
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 
+```
+mesh-shift-visualizer/
+ public/
+ src/
+ components/   
+ MeshGrid.jsx          # Grid visualization      
+ MeshGrid.css      
+ ControlPanel.jsx      # User input controls      
+ ControlPanel.css      
+ ComplexityPanel.jsx   # Analysis metrics      
+ ComplexityPanel.css      
+ utils/   
+ shiftLogic.js         # Pure algorithm implementations      
+ App.js   
+ App.css   
+ index.js   
+ .gitignore
+ package.json
+ README.md
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 
+### Circular Shift Implementation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```javascript
+// Stage 1: Row Shift
+const rowShiftAmount = q % gridSize;
+for each node at (row, col):
+    newCol = (col + rowShiftAmount) % gridSize
+    receive data from (row, newCol)
 
-### `npm run eject`
+// Stage 2: Column Shift
+const colShiftAmount = floor(q / gridSize);
+for each node at (row, col):
+    newRow = (row + colShiftAmount) % gridSize
+    receive data from (newRow, col)
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Complexity Analysis
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+For a p-node 2D mesh (p = )):gridSize
+- **Mesh `pq / p) + mod 
+- **Ring Steps (Naive)**: `min{q, p - q}`
+- **Efficiency**: `(Ring Steps - Mesh Steps) / Ring Steps  100%`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Setup
 
-## Learn More
+```bash
+# Clone repository
+git clone https://github.com/yourusername/mesh-shift-visualizer.git
+cd mesh-shift-visualizer
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Install dependencies
+npm install
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# Start development server
+npm start
+```
 
-### Code Splitting
+The application will open at `http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Build for Production
 
-### Analyzing the Bundle Size
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+This creates optimized production build in the `build/` directory.
 
-### Making a Progressive Web App
+## 
+### Option 1: Direct from GitHub (Recommended)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+1. Push repository to GitHub
+2. Sign in to [Vercel](https://vercel.com)
+ "Project"
+4. Import your GitHub repository
+5. Click "Deploy"
 
-### Advanced Configuration
+Vercel will automatically detect it's a React app and configure the build settings.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Option 2: Deploy via Vercel CLI
 
-### Deployment
+```bash
+npm i -g vercel
+vercel
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 
+1. **Set Mesh Size (p)**: Use the dropdown to select a perfect square (4-64)
+2. **Set Shift Amount (q)**: Enter any value between 1 and p-1
+3. **Click "Run Animation"**: Watch the two-stage circular shift in action
+4. **Observe Complexity Panel**: See why mesh topology is more efficient
+5. **Click "Reset"**: Start over with new parameters
 
-### `npm run build` fails to minify
+### Example: p=16, q=5
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Grid: 44 mesh
+- Row shift: 5 mod 4 = 1 position
+- Column 5/ = 1 position4shift: 
+- **Mesh steps**: 1 + 1 = 2
+- **Ring steps**: min{5, 11} = 5
+- **Efficiency**: 60% fewer steps!
+
+## 
+- Modern UI with gradient backgrounds
+- Smooth animations and transitions
+- Responsive design for all devices
+- Professional styling and accessibility
+
+## 
+### shiftLogic.js
+
+Core algorithm implementations:
+- `isPerfectSquare(p)`: Validates mesh size
+- `performCircularShift(data, q, gridSize)`: Complete shift algorithm
+- `calculateComplexity(p, q)`: Generates metrics
+- `generateStage1Steps()`: Row shift animation steps
+- `generateStage2Steps()`: Column shift animation steps
+
+## 
+### Why 2-Stage is Efficient
+
+A circular shift on a mesh decomposes into independent horizontal and vertical shifts:
+
+1. **Stage 1 (Row Shift)**: Horizontal shifts within rows
+   - Parallelizable across all rows
+   - Movement: `p` positionsmod 
+
+2. **Stage 2 (Column Shift)**: Vertical shifts within columns
+   - Parallelizable across all columns  
+` positionspq / Movement: `
+
+This reduces steps from `min{q, p-q}` (ring) ` (mesh).pq / p) + mod 
+
+## 
+MIT License - feel free to use in your projects!
+
+---
+
+Created as an educational tool for parallel computing visualization.
