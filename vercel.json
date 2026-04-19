@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "env": {
+    "REACT_APP_NAME": "Mesh Circular Shift Visualizer"
+  },
+  "env": {
+    "NODE_ENV": "production"
+  }
+}
